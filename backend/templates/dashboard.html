@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Hub - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .custom-gradient { background: linear-gradient(135deg, #f8faff 0%, #eef2f7 100%); }
+        .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.5); }
+    </style>
+</head>
+<body class="custom-gradient h-screen overflow-hidden flex flex-col font-sans">
+    <!-- Main Top Navigation -->
+    <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 z-50">
+        <div class="flex items-center gap-8">
+            <span class="text-xl font-bold bg-indigo-600 bg-clip-text text-transparent">Enterprise-AI</span>
+            <div class="h-6 w-px bg-slate-200 mx-2"></div>
+            <nav class="flex gap-6 text-sm font-semibold text-slate-500">
+                <a href="#" class="text-indigo-600">Overview</a>
+                <a href="#" class="hover:text-indigo-600 transition-colors">Projects</a>
+                <a href="#" class="hover:text-indigo-600 transition-colors">Analytics</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="text-right">
+                <p class="text-[10px] font-bold text-slate-400 uppercase">Welcome back</p>
+                <p class="text-xs font-bold text-slate-800">{{ user.displayName }}</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 border border-slate-200">
+                {{ user.displayName[0] }}
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <aside class="w-64 bg-white border-r border-slate-200 p-6 flex flex-col gap-8">
+            <div class="flex flex-col gap-2">
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-3 mb-2">Main Menu</p>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 bg-indigo-50 text-indigo-700 rounded-xl font-bold text-sm">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i> Dashboard
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-50 rounded-xl font-medium text-sm transition-all">
+                    <i data-lucide="briefcase" class="w-4 h-4"></i> Active Projects
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-50 rounded-xl font-medium text-sm transition-all">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Market Data
+                </a>
+            </div>
+        </aside>
+
+        <!-- DASHBOARD CONTENT AREA -->
+        <main class="flex-1 p-10 overflow-y-auto bg-slate-50/50">
+            <div class="flex justify-between items-start mb-10">
+                <div>
+                    <h1 class="text-3xl font-extrabold text-slate-900 mb-2">Portfolio Overview</h1>
+                    <p class="text-sm text-slate-500">Track and manage your enterprise operations from one place.</p>
+                </div>
+                <button class="bg-indigo-600 text-white font-bold py-3 px-8 rounded-2xl shadow-lg shadow-indigo-100 hover:scale-105 transition-all text-sm">
+                    Generate Report
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-8 mb-10">
+                <div class="glass-card p-10 rounded-[32px] shadow-sm">
+                    <h3 class="font-bold text-slate-800 mb-6 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        Project Velocity
+                    </h3>
+                    <div class="flex items-end gap-2 h-32">
+                        <div class="flex-1 bg-indigo-100/50 rounded-lg h-[60%]"></div>
+                        <div class="flex-1 bg-indigo-200/50 rounded-lg h-[80%]"></div>
+                        <div class="flex-1 bg-indigo-600 rounded-lg h-[40%]"></div>
+                        <div class="flex-1 bg-indigo-300/50 rounded-lg h-[90%]"></div>
+                    </div>
+                </div>
+                <div class="glass-card p-10 rounded-[32px] shadow-sm">
+                    <h3 class="font-bold text-slate-800 mb-6 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                        Resource Allocation
+                    </h3>
+                    <p class="text-4xl font-extrabold text-slate-900 mb-2">92%</p>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="w-[92%] h-full bg-indigo-600"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EMBEDDED TEAMS CHAT WIDGET (SIMULATED VIEWPORT) -->
+            <div class="mt-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-extrabold text-slate-900">Embedded Teams Chat Workspace</h2>
+                    <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest border border-blue-200">
+                        Live Sync: Active
+                    </span>
+                </div>
+                
+                <!-- THE ACTUAL EMBEDDED PORTAL -->
+                <div class="w-full h-[600px] border border-slate-200 rounded-[40px] overflow-hidden shadow-2xl relative shadow-indigo-100">
+                    <iframe src="/chat-widget" class="absolute inset-0 w-full h-full border-none" title="Embedded Teams App"></iframe>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

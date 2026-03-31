@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="m-auto flex flex-col items-center justify-center p-12 bg-white/50 backdrop-blur-3xl rounded-3xl border border-white/20 shadow-2xl max-w-md w-full text-center">
+    <!-- Visual -->
+    <div class="relative w-24 h-24 mb-10 group">
+        <div class="absolute inset-0 bg-indigo-500 rounded-3xl animate-pulse group-hover:rotate-12 transition-all"></div>
+        <div class="absolute inset-0 bg-white/10 backdrop-blur-sm rounded-3xl flex items-center justify-center border border-white/10">
+            <i data-lucide="message-square" class="w-12 h-12 text-white"></i>
+        </div>
+    </div>
+    
+    <h1 class="text-3xl font-extrabold text-gray-900 mb-4 tracking-tight">Teams Core POC</h1>
+    <p class="text-gray-600 mb-10 leading-relaxed font-normal">Securely connect and integrate your Microsoft Teams chat directly into your enterprise experience.</p>
+    
+    <a href="/login" 
+       class="w-full teams-gradient text-white font-bold py-4 px-8 rounded-2xl flex items-center justify-center gap-3 shadow-xl hover:shadow-indigo-200 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" class="w-5 h-5 bg-white p-0.5 rounded-sm" />
+        Connect Microsoft Teams
+    </a>
+    
+    <div class="mt-8 flex items-center gap-2 pt-6 border-t border-gray-100 w-full justify-center">
+        <span class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">PoC Implementation • Python SDK</span>
+    </div>
+</div>
+{% endblock %}
